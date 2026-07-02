@@ -13,73 +13,110 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 body{
 
-    background:#f4f6f9;
+    background:#eef3ef;
+
     display:flex;
+
     justify-content:center;
-    padding:25px;
+
+    align-items:center;
+
+    height:100vh;
 
 }
 
-.phone{
+.container{
 
     width:390px;
+
     background:white;
+
     border-radius:18px;
-    padding:20px;
-    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+    padding:40px 30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
 
 }
 
 h1{
 
-    color:#2e7d32;
-    font-size:25px;
-    margin-bottom:5px;
+    color:#2E7D32;
 
-}
+    font-size:30px;
 
-.subtitle{
-
-    color:#666;
-    font-size:14px;
-    margin-bottom:25px;
-
-}
-
-.card{
-
-    background:#fafafa;
-    border:1px solid #ddd;
-    border-radius:12px;
-    padding:18px;
-    margin-bottom:18px;
-
-}
-
-.card h2{
-
-    color:#2e7d32;
-    font-size:18px;
     margin-bottom:15px;
+
+}
+
+.line{
+
+    width:70px;
+
+    height:4px;
+
+    background:#2E7D32;
+
+    margin:20px auto;
+
+    border-radius:20px;
+
+}
+
+p{
+
+    color:#555;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+    margin-bottom:35px;
+
+}
+
+.features{
+
+    text-align:left;
+
+    margin-bottom:35px;
+
+}
+
+.features li{
+
+    margin:10px 0;
+
+    color:#444;
 
 }
 
 button{
 
     width:100%;
-    padding:14px;
-    background:#2e7d32;
+
+    padding:15px;
+
+    background:#2E7D32;
+
     color:white;
+
     border:none;
+
     border-radius:10px;
-    font-size:16px;
+
+    font-size:17px;
+
     cursor:pointer;
-    margin-top:15px;
+
+    transition:.3s;
 
 }
 
@@ -89,91 +126,13 @@ button:hover{
 
 }
 
-.grid{
+.footer{
 
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
+    margin-top:30px;
 
-}
-
-.status{
-
-    border-radius:8px;
-    padding:12px;
-    background:#f2f2f2;
-    border-left:5px solid #2e7d32;
-
-}
-
-.status h3{
-
-    font-size:14px;
-    margin-bottom:5px;
-
-}
-
-.status p{
+    color:#777;
 
     font-size:13px;
-    color:#555;
-
-}
-
-.alert{
-
-    line-height:1.8;
-    font-size:14px;
-
-}
-
-.history-item{
-
-    border-bottom:1px solid #ddd;
-    padding:12px 0;
-
-}
-
-.history-item:last-child{
-
-    border:none;
-
-}
-
-.history-title{
-
-    font-weight:bold;
-    color:#333;
-
-}
-
-.history-sub{
-
-    color:#666;
-    font-size:13px;
-
-}
-
-.badge{
-
-    float:right;
-    background:#2e7d32;
-    color:white;
-    padding:4px 10px;
-    border-radius:15px;
-    font-size:12px;
-
-}
-
-.safe{
-
-    background:#1976d2;
-
-}
-
-.danger{
-
-    background:#c62828;
 
 }
 
@@ -183,185 +142,49 @@ button:hover{
 
 <body>
 
-<div class="phone">
+<div class="container">
 
-<h1>Smart Rice Field Monitor</h1>
+<h1>SMART RICE FIELD MONITOR</h1>
 
-<p class="subtitle">
-AI-Powered IoT Monitoring and Automatic Pesticide Spraying System
+<div class="line"></div>
+
+<p>
+
+An AI-powered IoT-based warning and automatic pesticide spraying system for detecting rice hoppers using computer vision.
+
 </p>
 
-<div class="card">
+<div class="features">
 
-<h2>Rice Hopper Detection</h2>
+<ul>
 
-<div id="alert" class="alert">
+<li>AI-Based Pest Detection</li>
 
-Press the button below to begin scanning your rice field.
+<li>Automatic Warning Notification</li>
+
+<li>Localized Pesticide Spraying</li>
+
+<li>Detection History Monitoring</li>
+
+<li>Real-Time Rice Field Inspection</li>
+
+</ul>
 
 </div>
 
-<button onclick="scanField()" id="scanBtn">
+<button onclick="window.location.href='scanner.html'">
 
-Start Scan
+Start System
 
 </button>
 
-</div>
+<div class="footer">
 
-<div class="card">
-
-<h2>System Status</h2>
-
-<div class="grid">
-
-<div class="status">
-<h3>Camera</h3>
-<p>Online</p>
-</div>
-
-<div class="status">
-<h3>AI Detection</h3>
-<p>Ready</p>
-</div>
-
-<div class="status">
-<h3>Sprayer</h3>
-<p id="sprayer">Standby</p>
-</div>
-
-<div class="status">
-<h3>Network</h3>
-<p>Connected</p>
-</div>
+Capstone Project 2026
 
 </div>
 
 </div>
-
-<div class="card">
-
-<h2>Detection History</h2>
-
-<div id="history">
-
-</div>
-
-</div>
-
-</div>
-
-<script>
-
-var historyContainer=document.getElementById("history");
-
-function scanField(){
-
-document.getElementById("scanBtn").disabled=true;
-
-document.getElementById("scanBtn").innerHTML="Scanning...";
-
-document.getElementById("alert").innerHTML="Scanning rice field using AI computer vision...";
-
-setTimeout(showResult,2200);
-
-}
-
-function showResult(){
-
-let pests=Math.floor(Math.random()*6);
-
-let now=new Date();
-
-let date=now.toLocaleDateString();
-
-let time=now.toLocaleTimeString([],{
-
-hour:'2-digit',
-
-minute:'2-digit'
-
-});
-
-let html="";
-
-let badge="";
-
-if(pests>0){
-
-let pesticide=(pests*0.125).toFixed(2);
-
-document.getElementById("sprayer").innerHTML="Activated";
-
-html+=
-
-"<strong>SMART RICE FIELD MONITOR</strong><br><br>"+
-
-"<strong>ALERT DETAILS</strong><br><br>"+
-
-"Detected Pest: Rice Hopper<br>"+
-
-"Pest Count: "+pests+"<br>"+
-
-"Threat Level: Critical<br>"+
-
-"Action Taken: "+pesticide+" mL localized pesticide applied<br>"+
-
-"Timestamp: "+date+" "+time;
-
-badge='<span class="badge danger">Treated</span>';
-
-}else{
-
-document.getElementById("sprayer").innerHTML="Standby";
-
-html+=
-
-"<strong>SMART RICE FIELD MONITOR</strong><br><br>"+
-
-"<strong>FIELD STATUS</strong><br><br>"+
-
-"Detected Pest: None<br>"+
-
-"Pest Count: 0<br>"+
-
-"Threat Level: Safe<br>"+
-
-"Action Taken: No spraying required<br>"+
-
-"Timestamp: "+date+" "+time;
-
-badge='<span class="badge safe">Safe</span>';
-
-}
-
-document.getElementById("alert").innerHTML=html;
-
-historyContainer.innerHTML=
-
-'<div class="history-item">'+
-
-badge+
-
-'<div class="history-title">'+date+' '+time+'</div>'+
-
-'<div class="history-sub">Rice Hopper Inspection</div>'+
-
-'<div class="history-sub">Plot A-1</div>'+
-
-'</div>'
-
-+
-
-historyContainer.innerHTML;
-
-document.getElementById("scanBtn").disabled=false;
-
-document.getElementById("scanBtn").innerHTML="Start Scan";
-
-}
-
-</script>
 
 </body>
 </html>
