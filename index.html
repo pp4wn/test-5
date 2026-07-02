@@ -18,14 +18,10 @@
 
 body{
 
-    background:#eef3ef;
-
+    background:#eef2f0;
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     height:100vh;
 
 }
@@ -33,67 +29,51 @@ body{
 .container{
 
     width:390px;
-
-    background:white;
-
+    background:#fff;
     border-radius:18px;
-
     padding:40px 30px;
-
     text-align:center;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
 
 }
 
 h1{
 
     color:#2E7D32;
-
     font-size:30px;
-
-    margin-bottom:15px;
+    margin-bottom:10px;
 
 }
 
 .line{
 
     width:70px;
-
     height:4px;
-
     background:#2E7D32;
-
-    margin:20px auto;
-
-    border-radius:20px;
+    margin:20px auto 25px;
+    border-radius:5px;
 
 }
 
 p{
 
     color:#555;
-
     line-height:1.8;
-
-    font-size:15px;
-
-    margin-bottom:35px;
+    margin-bottom:30px;
 
 }
 
-.features{
+ul{
 
     text-align:left;
-
     margin-bottom:35px;
+    padding-left:20px;
 
 }
 
-.features li{
+li{
 
     margin:10px 0;
-
     color:#444;
 
 }
@@ -101,38 +81,61 @@ p{
 button{
 
     width:100%;
-
     padding:15px;
-
     background:#2E7D32;
-
     color:white;
-
     border:none;
-
     border-radius:10px;
-
     font-size:17px;
-
     cursor:pointer;
-
     transition:.3s;
 
 }
 
 button:hover{
 
-    background:#256528;
+    background:#256628;
+
+}
+
+#loading{
+
+    display:none;
+    margin-top:25px;
+
+}
+
+.loader{
+
+    width:45px;
+    height:45px;
+    border:5px solid #ddd;
+    border-top:5px solid #2E7D32;
+    border-radius:50%;
+    margin:0 auto 20px;
+    animation:spin 1s linear infinite;
+
+}
+
+.status{
+
+    color:#555;
+    font-size:15px;
 
 }
 
 .footer{
 
-    margin-top:30px;
-
-    color:#777;
-
+    margin-top:35px;
     font-size:13px;
+    color:#888;
+
+}
+
+@keyframes spin{
+
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
 
 }
 
@@ -144,6 +147,8 @@ button:hover{
 
 <div class="container">
 
+<div id="home">
+
 <h1>SMART RICE FIELD MONITOR</h1>
 
 <div class="line"></div>
@@ -154,29 +159,39 @@ An AI-powered IoT-based warning and automatic pesticide spraying system for dete
 
 </p>
 
-<div class="features">
-
 <ul>
 
-<li>AI-Based Pest Detection</li>
+<li>Artificial Intelligence Pest Detection</li>
 
 <li>Automatic Warning Notification</li>
 
 <li>Localized Pesticide Spraying</li>
 
-<li>Detection History Monitoring</li>
+<li>Rice Field Monitoring</li>
 
-<li>Real-Time Rice Field Inspection</li>
+<li>Detection History Recording</li>
 
 </ul>
 
-</div>
-
-<button onclick="window.location.href='scanner.html'">
+<button onclick="startSystem()">
 
 Start System
 
 </button>
+
+</div>
+
+<div id="loading">
+
+<div class="loader"></div>
+
+<div class="status" id="statusText">
+
+Initializing System...
+
+</div>
+
+</div>
 
 <div class="footer">
 
@@ -185,6 +200,50 @@ Capstone Project 2026
 </div>
 
 </div>
+
+<script>
+
+function startSystem(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("loading").style.display="block";
+
+const messages=[
+
+"Initializing AI Model...",
+"Connecting to IoT Devices...",
+"Starting Camera...",
+"Loading Detection Module...",
+"System Ready..."
+
+];
+
+let i=0;
+
+let status=document.getElementById("statusText");
+
+let timer=setInterval(function(){
+
+status.innerHTML=messages[i];
+i++;
+
+if(i===messages.length){
+
+clearInterval(timer);
+
+setTimeout(function(){
+
+window.location.href="scanner.html";
+
+},800);
+
+}
+
+},900);
+
+}
+
+</script>
 
 </body>
 </html>
